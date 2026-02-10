@@ -4,11 +4,14 @@ Servidor proxy con interfaz de tray icon para redirigir tráfico HTTP de manera 
 
 ## Características
 
-- 🔄 Servidor proxy HTTP configurable
+- 🔄 Servidor proxy HTTP/HTTPS configurable
 - 🎯 Tray icon en la bandeja del sistema
 - ⚙️ Configuración sencilla mediante menú contextual
 - 💾 Persistencia de configuración
 - 🚀 Inicio/parada del proxy con un click
+- 🌙 Modo oscuro/claro
+- 🛡️ Soporte para CORS
+- 🔐 Soporte para SSL/HTTPS
 
 ## Requisitos
 
@@ -43,19 +46,25 @@ La aplicación crea un icono en la bandeja del sistema con las siguientes opcion
 - **Iniciar/Detener Proxy**: Toggle para activar/desactivar el servidor
 - **Configurar dirección destino**: Define la URL a donde redirigir el tráfico
 - **Configurar puerto proxy**: Define el puerto donde escuchará el proxy
+- **Configurar SSL**: Habilita/deshabilita soporte HTTPS con certificados auto-generados
+- **Configurar CORS**: Habilita/deshabilita cabeceras CORS
 - **Ver logs**: Muestra información del servidor
+- **Modo Oscuro/Claro**: Cambia el tema de la aplicación
 - **Salir**: Cierra la aplicación
 
 ### Configuración por defecto:
 
 - **Puerto del proxy**: 8080
 - **URL destino**: http://localhost:3000
+- **HTTPS**: Deshabilitado por defecto
+- **CORS**: Habilitado por defecto
 
 ## Cómo funciona
 
 1. El proxy escucha en el puerto configurado (por defecto 8080)
-2. Todo el tráfico HTTP que llegue a ese puerto se redirige a la URL destino
+2. Todo el tráfico HTTP/HTTPS que llegue a ese puerto se redirige a la URL destino
 3. La configuración se guarda automáticamente y persiste entre sesiones
+4. Si HTTPS está habilitado, también se redirige el tráfico HTTPS
 
 ## Ejemplo de uso
 
@@ -70,34 +79,12 @@ La aplicación crea un icono en la bandeja del sistema con las siguientes opcion
 ```
 .
 ├── src/
-│   └── main.ts          # Archivo principal de Electron
+│   ├── main.ts          # Archivo principal de Electron
+│   ├── darkModeHandler.ts # Manejo del modo oscuro
+│   ├── httpsServer.ts   # Servidor HTTPS
+│   ├── showLogs.ts      # Ventana de logs
+│   └── preload/         # Preload scripts
 ├── dist/                # Archivos compilados
 ├── package.json
 ├── tsconfig.json
 └── README.md
-```
-
-## Archivo de configuración
-
-La configuración se guarda en:
-- Windows: `%APPDATA%/electron-proxy-server/proxy-config.json`
-- macOS: `~/Library/Application Support/electron-proxy-server/proxy-config.json`
-- Linux: `~/.config/electron-proxy-server/proxy-config.json`
-
-## Tecnologías utilizadas
-
-- **Electron**: Framework para aplicaciones de escritorio
-- **TypeScript**: Tipado estático para JavaScript
-- **http-proxy**: Librería para crear el servidor proxy
-
-## Troubleshooting
-
-### El puerto ya está en uso
-Si recibes un error de que el puerto está en uso, cambia el puerto del proxy desde el menú de configuración.
-
-### El proxy no redirige correctamente
-Verifica que la URL destino sea correcta e incluya el protocolo (http:// o https://).
-
-## Licencia
-
-MIT

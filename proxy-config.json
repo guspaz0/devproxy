@@ -1,0 +1,10 @@
+{
+  "targetUrl": "http://localhost:3001",
+  "proxyPort": 8080,
+  "isRunning": true,
+  "configPath": "/Users/gusta/repos/electron-proxy/proxy-config.json",
+  "httpsEnabled": true,
+  "sslKeyPath": "/Users/gusta/repos/electron-proxy/certs/key.pem",
+  "sslCertPath": "/Users/gusta/repos/electron-proxy/certs/cert.pem",
+  "corsEnabled": true
+}

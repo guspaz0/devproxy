@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Proxy Logs</title>
+        <meta
+            http-equiv="Content-Security-Policy"
+            content="default-src 'self'; connect-src 'self'; script-src 'self'; style-src 'self' 'unsafe-hashes' 'unsafe-inline'; img-src 'self' data:"
+        />
+        <link rel="stylesheet" type="text/css" href="./styles.css"/>
+        <script type="module" src="script.js"></script>
+    </head>
+    <body>
+        <h2>Información del Proxy</h2>
+        <div class="info" id="port"></div>
+        <div class="info" id="url"></div>
+        <div class="info" id="status"></div>
+        <div class="info" id="config"></div>
+        <div>
+            <div class="output-container" id="outputContainer">
+                <div class="empty-state">
+                    <div class="empty-state-icon">📡</div>
+                    <p>Waiting for process output...</p>
+                </div>
+            </div>
+            <div class="status-bar">
+                <div class="status-indicator">
+                    <div class="status-dot"></div>
+                    <span id="status-desc">Disconnected</span>
+                </div>
+                <span id="lineCount">0 lines</span>
+            </div>
+        </div>
+    </body>
+</html>
